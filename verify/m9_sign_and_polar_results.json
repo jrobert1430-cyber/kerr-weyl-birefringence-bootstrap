@@ -1,0 +1,28 @@
+{
+  "sign_check": {
+    "L_EH_2_raw": "7*kz**2*cos(2*kz*z - 2*om*t)/8 - kz**2/8 - 7*om**2*cos(2*kz*z - 2*om*t)/8 + om**2/8",
+    "L_EH_avg_per_ep2": "-kz**2/8 + om**2/8",
+    "coeff_om2": "1/8",
+    "coeff_kz2": "-1/8",
+    "exact_dispersion": "c_phase^2 = 1 - 2 * ell^6 * lambda_pm / kz^2"
+  },
+  "polar_bootstrap": {
+    "polar_extremal": {
+      "r_pol_exact": "1 + sqrt(2)",
+      "r_pol_float": 2.414213562373095,
+      "K_pol_exact": "8*sqrt(2) + 12",
+      "K_pol_float": 23.31370849898476,
+      "amp_pol_eq_exact": "128304 - 90720*sqrt(2)",
+      "amp_pol_eq_float": 6.545621512817172,
+      "amp_pol_pole_exact": "81/8 - 81*sqrt(2)/16",
+      "amp_pol_pole_float": 2.9655438404862062
+    },
+    "J_I3_global_min": {
+      "u_min_sq_exact": "7 - 4*sqrt(21)/3",
+      "u_min_float": 0.9433446206939505,
+      "chi_min_float": 0.9983015854923136,
+      "J_I3_min_exact": "32 - 64*sqrt(21)/9",
+      "J_I3_min_float": -0.5872049419081956
+    }
+  }
+}

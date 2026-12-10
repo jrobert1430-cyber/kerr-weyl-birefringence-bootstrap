@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "AI-generated research artifact (heuristic guidance & curation: Josh Roberts; no human authorship of derivations, Lean proofs, code, or prose). If you reference this artifact, please cite it as below."
+title: "Spinning Kerr Cubic and Quartic Weyl Eikonal Birefringence, All-Spin Reall-Santos Entropy Positivity, and the Species-Scale Bootstrap"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/jrobert1430-cyber/kerr-weyl-birefringence-bootstrap"
+date-released: "2026-12-10"
+license: Apache-2.0
+authors:
+  - name: "Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts)"
+keywords:
+  - kerr black hole
+  - higher-curvature gravity
+  - effective field theory of gravity
+  - reall-santos entropy positivity
+  - graviton birefringence
+  - eft-hedron positivity bounds
+  - quasinormal modes
+  - species scale
+  - lean 4 formal verification
+abstract: >-
+  Exact all-spin thermodynamics, non-isospectral eikonal graviton birefringence, and
+  species-scale bootstrap for the complete five-operator four-dimensional vacuum gravity
+  effective field theory (cubic and quartic Weyl operators) on spinning Kerr backgrounds.
+  Establishes: (1) exact palindromic closed forms for the Reall-Santos free-energy integrals
+  J_{I3}(u), J_{C^2}(u), and J_{\tilde C^2}(u), proving exact extremal pi-cancellation, a
+  sub-extremal parity-odd dominance window (0.5878 < chi < 0.9511, tightening c_2 >= -0.78707 c_1),
+  8.661x sub-extremal spin tightening of the alpha_3 > 0 mass ceiling (M <= 4.957 ell), and
+  macroscopic alpha_3 = 0 no-go; (2) exact equivalence between spinning Kerr eikonal causality
+  along all null geodesics and the 4D flat-space EFT-hedron cone (c_1 >= 0, c_2 >= 0,
+  4 c_1 c_2 >= c_3^2); (3) a three-observable Kerr light-ring atlas separating the covariant
+  Weyl optical-scalar norm (81x extremal, 256x pro/ret), local ZAMO phase-speed shift
+  (243x/729x), and asymptotic QNM/shadow splitting (sub-extremal peaks 28.481x fixed m at
+  chi = 0.9851 and 5.936x fixed E at chi = 0.9686, vanishing as O(sqrt(1-chi)) at extremality);
+  and (4) a standalone zero-Mathlib Lean 4.36.0 formal proof archive
+  (M9_Kerr_W3_W4_Bootstrap.lean, 464 LOC, 13/13 theorems, 0 sorry).

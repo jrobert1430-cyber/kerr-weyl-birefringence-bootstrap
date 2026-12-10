@@ -1,0 +1,60 @@
+{
+  "item_id": "DOI-68",
+  "repo": "kerr-weyl-birefringence-bootstrap",
+  "verified_utc": "2026-12-10T20:48:00Z",
+  "status": "CERTIFIED",
+  "blind_critic_signoff": "audit/CRITIC_M9_SIGNOFF.md (0 P0, 0 P1, 0 P2)",
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "file": "M9_Kerr_W3_W4_Bootstrap.lean",
+    "sha256": "bf87154fbdbe10857776edc080b2a899b682ecaea3f4676a08da5876ef446176",
+    "loc": 464,
+    "exit_code": 0,
+    "sorry_count": 0,
+    "warning_count": 0,
+    "theorem_count": 13,
+    "mathlib_dependencies": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "python_verifiers": [
+    {
+      "script": "verify/m9_kerr_exact_entropy_and_weyl.py",
+      "sha256": "0fe10081d7ade2a085766b2a6102a027998c5b656bf275c8bcd9962beae3e474",
+      "exit_code": 0,
+      "controls": "Control 1 PASS: direct 4D Kerr Boyer-Lindquist vs Petrov Type-D Psi_2 (max_Ricci = 1.49e-13, all 4 Weyl invariants < 7e-14)"
+    },
+    {
+      "script": "verify/verify_m9_eikonal_sign_and_species.py",
+      "sha256": "f3ab47ea36b032e437f2c451507474f2990ace3faed9bfb09a24a2a33b575205",
+      "output": "verify/m9_sign_and_polar_results.json",
+      "output_sha256": "7ab89232e1e84c12be46549a2c3dbacb44c8f0dd0c79128d24713a1c057b3c4d",
+      "exit_code": 0,
+      "controls": "Control 4 PASS: Lorentzian O(eps^2) sign check (coeff_om2 = 1/8, coeff_kz2 = -1/8) + exact Q[sqrt(2)] polar & Q[sqrt(21)] J_I3 min"
+    },
+    {
+      "script": "verify/m9_kerr_master_verification.py",
+      "sha256": "871d1c5fd8135399e12bd3e60b1b29f865d2cd2675722ccbe8e51b2f27b77aa2",
+      "output": "verify/m9_kerr_master_results.json",
+      "output_sha256": "a7ca6f65d02772befb50229a602f8f6e7103cef940b67ad719a22554fb9e6744",
+      "exit_code": 0,
+      "all_controls_passed": true,
+      "controls": "Controls 2, 3, 5 PASS (ALL_CONTROLS_PASSED = True): 2D quadrature max_rel_err = 6.661e-16; 4D Kerr eikonal eig_max_rel_err <= 2.88e-15; cubic O(k^4) null-vanishing I3_max_abs = 4.00e-15, I3t_max_abs = 2.14e-15"
+    }
+  ],
+  "audit": {
+    "report": "audit/REPORT_M9.md",
+    "report_sha256": "61189dff37fbb4c4205cefaa046a33f1eb984be62182163b9115f29a412f5af0",
+    "signoff": "audit/CRITIC_M9_SIGNOFF.md",
+    "signoff_sha256": "577a9c950167f142943a6b0bed13a208bb29a795aef7dd2923db2682a7bdd9ee"
+  },
+  "manuscript": {
+    "tex": "paper/main.tex",
+    "bib": "paper/references.bib",
+    "pdf": "paper/main.pdf"
+  }
+}

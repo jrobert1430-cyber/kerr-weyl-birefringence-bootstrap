@@ -1,0 +1,509 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=teal!60!black,
+  urlcolor=blue!55!black,
+  pdftitle={Spinning Kerr Cubic and Quartic Weyl Eikonal Birefringence, All-Spin Reall-Santos Entropy Positivity, and the Species-Scale Bootstrap},
+  pdfauthor={Autonomous AI Research Agents (Heuristic Guidance and Curation: Josh Roberts)}
+]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Convenience macros
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\Ct}{\tilde{C}}
+\newcommand{\It}{\tilde{I}_3}
+\newcommand{\Wt}{\tilde{W}}
+\newcommand{\KWP}{K_{\mathrm{WP}}}
+\newcommand{\wloc}{\omega_{\mathrm{loc}}}
+\newcommand{\cph}{c_{\mathrm{phase}}}
+\newcommand{\Lsp}{\Lambda_{\mathrm{sp}}}
+\newcommand{\Luv}{\Lambda_{\mathrm{UV}}}
+
+\title{\vspace{-1.2em}\textbf{Spinning Kerr Cubic and Quartic Weyl Eikonal Birefringence, All-Spin Reall--Santos Entropy Positivity, and the Species-Scale Bootstrap}}
+
+\author{Autonomous AI Research Agents\\
+\normalsize\textnormal{Heuristic Guidance \& Curation: Josh Roberts}\thanks{There was no human authorship of the mathematical derivations, Lean~4.36.0 proofs, Python verification scripts, or manuscript prose. Human intervention (Josh Roberts) was restricted strictly to supplying high-level problem framing and epistemic/reasoning heuristics for autonomous AI research agents, and curating the resulting repository (see Section~\ref{sec:disclosure}). Lean~4.36.0 proof archive: \texttt{M9\_Kerr\_W3\_W4\_Bootstrap.lean} (SHA-256 \texttt{bf87154fbdbe1085\allowbreak 7776edc080b2a899\allowbreak b682ecaea3f4676a\allowbreak 08da5876ef446176}).}}
+
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We present an exact all-spin thermodynamic, causal-propagation, and species-scale bootstrap analysis of the complete five-operator four-dimensional vacuum gravity effective field theory (EFT) containing both dimension-6 cubic Weyl operators ($\alpha_3 \ell^4 I_3 + \tilde\alpha_3 \ell^4 \It$) and dimension-8 quartic Weyl operators ($\ell^6[c_1 C^2 + c_2 \Ct^2 + c_3 C \Ct]$) on spinning Kerr black hole backgrounds, supported by direct four-dimensional Boyer--Lindquist tensor contractions, two-dimensional numerical quadrature (matching closed forms to $6.66\times 10^{-16}$), Blind-Critic verification, and a standalone zero-Mathlib Lean~4.36.0 proof archive (\texttt{M9\_Kerr\_W3\_W4\_Bootstrap.lean}, 464 lines, 13/13 public theorems, 0 \texttt{sorry}).
+
+First, we derive exact elementary closed forms for the exterior Reall--Santos free-energy integrals $J_{I_3}(u)$, $J_{C^2}(u)$, and $J_{\Ct^2}(u)$ across the full Kerr spin range $u = a/r_+ \in [0, 1]$ ($\chi = a/M = 2u/(1+u^2)$). A palindromic decomposition of $J_{C^2}(u) \pm J_{\Ct^2}(u)$ reveals exact extremal $\pi$-cancellation at $u=1$ ($J_{C^2}(1) = 608/5$, $J_{\Ct^2}(1) = 592/5$) and exposes a \emph{sub-extremal parity-odd dominance window} $\tan(\pi/10) < u < \tan(\pi/5)$ ($0.5878 < \chi < 0.9511$) where $J_{\Ct^2}(u) > J_{C^2}(u)$ strictly, peaking at $J_{\Ct^2}/J_{C^2} = 1.270543$ ($\chi = 0.749104$) and tightening quartic entropy positivity from $c_2 \ge -\frac{38}{37}c_1 \approx -1.027\,c_1$ to $c_2 \ge -0.787065\,c_1$. Simultaneously, $J_{I_3}(u)$ flips sign at the exact heptagon spin $u^* = \tan(\pi/7)$ ($\chi^* = \sin(2\pi/7) = 0.781831$) and reaches its global minimum $32 - \frac{64}{9}\sqrt{21} = -0.587205 < -4/7$ at $\chi = 0.998302$. Scanning the sub-extremal interior $u \in (0, 1)$ tightens the $\alpha_3 > 0$ mass ceiling by \textbf{8.661$\times$ in $M^2$} (2.943$\times$ in $M$) relative to extremal-only estimates, collapsing $M \le 14.588\,\ell$ to $M \le 4.957\,\ell$ at $\chi = 0.8893$ ($c_2=0, \alpha_3=c_1$), well inside the perturbative fixed-$(M,J)$ validity regime, and proving that macroscopic all-spin positivity forces $\alpha_3 = 0$ identically.
+
+Second, we evaluate the full non-isospectral $2\times 2$ graviton eikonal polarization matrix directly in 4D Boyer--Lindquist coordinates across equatorial prograde, equatorial retrograde, polar, and generic inclined Kerr null geodesics. Confirming by direct contraction that cubic $I_3, \It$ vanish identically at $\mathcal{O}(k^4)$ ($\le 4.00\times 10^{-15}$) while quartic Weyl operators yield $c_{\mathrm{phase},\pm}^2 = 1 - \frac{64\ell^6|\Psi_0^{(k)}|^2}{\wloc^2}[(c_1+c_2) \pm \sqrt{(c_1-c_2)^2+c_3^2}]$, we prove an \textbf{exact equivalence}: spinning Kerr eikonal causality ($\cph^2 \le 1$) holds along every Kerr null geodesic \emph{if and only if} $(c_1, c_2, c_3)$ lies inside the 4D flat-space EFT-hedron cone ($c_1 \ge 0$, $c_2 \ge 0$, $4c_1 c_2 \ge c_3^2$), with isospectrality (zero birefringence) \emph{if and only if} $c_1 = c_2$ and $c_3 = 0$.
+
+Third, we resolve a critical physical distinction on spinning Kerr light rings by separating three inequivalent birefringence observables as $\chi \to 1$: (i) the covariant Weyl optical-scalar norm $|\Psi_0^{(k)}|^2/E^4$ amplifies $60.900\times$ at the Thorne limit ($\chi=0.998$) and $81\times$ exactly at $\chi \to 1$ ($256\times$ prograde/retrograde); (ii) the local ZAMO phase-speed shift $\Delta \cph^2$ reaches $164.18\times$ (fixed $E$) and $442.62\times$ (fixed $\wloc$) at $\chi=0.998$ ($243\times$ and $729\times$ as $\chi \to 1$); whereas (iii) the diffeomorphism-invariant asymptotic quasinormal-mode (QNM) and shadow-radius splitting $\delta\omega_{\mathrm{QNM}}/\omega_{\mathrm{QNM}} = -\delta b/b$ exhibits a \textbf{sub-extremal turnover}, peaking at $28.481\times$ ($\chi=0.9851$, fixed $m$) and $5.936\times$ ($\chi=0.9686$, fixed $E$) before vanishing as $\mathcal{O}(\sqrt{1-\chi})$ at extremality due to near-horizon extremal Kerr (NHEK) redshift.
+\end{abstract}
+
+\vspace{0.4em}
+\noindent\textbf{Subject Classes:} \texttt{hep-th} (High Energy Physics -- Theory); \texttt{gr-qc} (General Relativity and Quantum Cosmology).
+
+\clearpage
+\tableofcontents
+\vspace{1.0em}
+\hrule
+\vspace{1.0em}
+
+% ============================================================================
+\section{Introduction, EFT Action, Conventions, and Scope Boundaries}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{Higher-Curvature Vacuum Gravity on Spinning Kerr Backgrounds}
+In four-dimensional vacuum quantum gravity, field redefinitions of the metric eliminate all four-derivative ($R^2, R_{\mu\nu}R^{\mu\nu}$) operators on Ricci-flat backgrounds up to the topological Gauss--Bonnet density. Consequently, the leading physical effective field theory (EFT) deformations of General Relativity in vacuum arise at six derivatives (dimension-6 cubic Weyl invariants) and eight derivatives (dimension-8 quartic Weyl invariants)~\cite{Endlich2017,ReallSantos2019,CanoRuiperez2019}. These Wilson coefficients sit at the crossroads of three central programs in theoretical physics: (1) S-matrix positivity and the EFT-hedron~\cite{GruzinovKleban2007,CEMZ2016,CheungRemmen2017,Bellazzini2019,ArkaniHamed2021}, (2) black hole entropy positivity and the Weak Gravity Conjecture~\cite{CheungLiuRemmen2018,ReallSantos2019}, and (3) strong-field gravitational-wave ringdown and black hole shadow tests around rapidly rotating Kerr black holes~\cite{Kerr1963,BardeenPressTeukolsky1972,CanoDavidVanderVelde2025}.
+
+Prior analyses of these operators have predominantly restricted attention to one of three special slices: non-rotating Schwarzschild black holes (where the parity-odd Weyl scalar $\Ct = 0$ identically, completely hiding $c_2$ and $c_3$), extremal Kerr black holes ($u = 1$), or the zero-birefringence isospectral subspace $c_1 = c_2, c_3 = 0$ (as in the recent eikonal Kerr quasinormal-mode study of Cano, David, and van der Velde~\cite{CanoDavidVanderVelde2025}). In this work we lift all three restrictions simultaneously, analyzing the full five-operator vacuum EFT across all spins $u = a/r_+ \in [0, 1]$ and all null geodesic families. Doing so uncovers three sharp structural laws that are invisible on the special slices:
+\begin{enumerate}
+  \item \textbf{Sub-Extremal Spin Tightening and Parity-Odd Inversion:} Evaluating Kerr free-energy positivity solely at extremality ($u=1$) underestimates the sharpest bound on $\alpha_3 > 0$ by \textbf{8.661$\times$ in $M^2$} ($2.943\times$ in $M$) and misses the parity-odd dominance window $0.5878 < \chi < 0.9511$ where $J_{\Ct^2}(u) > J_{C^2}(u)$, tightening $c_2/c_1 \ge -1.027$ to $c_2/c_1 \ge -0.787065$.
+  \item \textbf{Exact Equivalence Between Spinning Kerr Causality and the 4D EFT-Hedron:} Along \emph{every} Kerr null geodesic (equatorial prograde, retrograde, polar, or generic inclined), quartic $W^4$ graviton phase speeds satisfy $\cph^2 \le 1$ \emph{if and only if} $(c_1, c_2, c_3)$ lies inside the 4D flat-space EFT-hedron cone ($c_1 \ge 0, c_2 \ge 0, 4c_1 c_2 \ge c_3^2$), with isospectrality \emph{if and only if} $c_1 = c_2, c_3 = 0$.
+  \item \textbf{Three-Observable Kerr Light-Ring Separation and Sub-Extremal QNM Turnover:} On prograde Kerr light rings as $\chi \to 1$, the covariant Weyl optical-scalar norm saturates at $81\times$ ($256\times$ pro/ret) and the local ZAMO phase-speed shift reaches $243\times$ (fixed $E$) / $729\times$ (fixed $\wloc$), whereas the diffeomorphism-invariant asymptotic QNM/shadow splitting $\delta\omega_{\mathrm{QNM}}/\omega_{\mathrm{QNM}} = -\delta b/b$ peaks strictly \emph{below} extremality---at $28.481\times$ ($\chi=0.9851$, fixed $m$) and $5.936\times$ ($\chi=0.9686$, fixed $E$)---and vanishes as $\mathcal{O}(\sqrt{1-\chi})$ as $\chi \to 1$ due to NHEK redshift.
+\end{enumerate}
+
+\subsection{Explicit EFT Action, Signature, and Tensor Conventions}
+\label{sec:conventions}
+Because the cubic Weyl scalar $I_3$ is odd under $R^a{}_{bcd} \to -R^a{}_{bcd}$, fixing every sign and index convention unambiguously is mandatory:
+\begin{itemize}
+  \item \textbf{Metric Signature and Orientation:} Mostly-plus Lorentzian signature $(-, +, +, +)$ in Boyer--Lindquist coordinates $(t, r, \theta, \phi)$, with Levi-Civita tensor $\epsilon_{tr\theta\phi} = +\sqrt{-g}$.
+  \item \textbf{Riemann and Ricci Convention (MTW / Wald~\cite{MTW1973,Wald1984}):}
+  \begin{equation}
+    R^a{}_{bcd} = +\partial_c \Gamma^a_{bd} - \partial_d \Gamma^a_{bc} + \Gamma^a_{ec}\Gamma^e_{bd} - \Gamma^a_{ed}\Gamma^e_{bc}, \qquad R_{bd} = R^c{}_{bcd}.
+    \label{eq:riemann_conv}
+  \end{equation}
+  This matches Reall and Santos~\cite{ReallSantos2019}, where Schwarzschild has $I_3 = +96 M^3 / r^9 > 0$ and $\Delta S_{\mathrm{Schw}} = \frac{\pi \ell^4 \alpha_3}{G M^2}\cdot \frac{1}{2} + \frac{\pi \ell^6 c_1}{G M^4}$.
+  \item \textbf{Lorentzian Five-Operator Vacuum EFT Action:} With UV length scale $\ell = 1/\Luv$ (matching the notation $L = \ell^{-1} = \Luv$ in \texttt{verify/m9\_kerr\_exact\_entropy\_and\_weyl.py}) and $\Mpl^2 = (8\pi G)^{-1}$,
+  \begin{equation}
+    S_{\mathrm{EFT}} = \frac{\Mpl^2}{2} \int d^4x\,\sqrt{-g}\left[R + \alpha_3 \ell^4 I_3 + \tilde\alpha_3 \ell^4 \It + \ell^6\left(c_1 C^2 + c_2 \Ct^2 + c_3 C \Ct\right)\right],
+    \label{eq:eft_action}
+  \end{equation}
+  where the exact Weyl tensor contractions are
+  \begin{align}
+    C &= W_{abcd} W^{abcd}, & \Ct &= \Wt_{abcd} W^{abcd}, & \Wt_{abcd} &= \frac{1}{2}\epsilon_{abef} W^{ef}{}_{cd}, \label{eq:quartic_invs}\\
+    I_3 &= W_{ab}{}^{cd} W_{cd}{}^{ef} W_{ef}{}^{ab}, & \It &= \Wt_{ab}{}^{cd} W_{cd}{}^{ef} W_{ef}{}^{ab}. \label{eq:cubic_invs}
+  \end{align}
+  \item \textbf{Wick Rotation and Free-Energy Normalization:} Under Euclidean continuation $t = -i\tau$, $\Wt_{abcd}$ acquires a factor of $i$, flipping $\Ct^2 \to -\Ct_E^2$ in Euclidean signature while keeping the Lorentzian-evaluated scalar $I_E = -\frac{\Mpl^2}{2}\int d\tau\,d^3x\sqrt{g_E}\,\Delta\mathcal{L}_L$ with $+\Ct_L^2 = +48^2[\operatorname{Im}(\Psi_2^2)]^2 \ge 0$ positive definite in the Gibbs free-energy shift:
+  \begin{equation}
+    -\Delta G(T, \Omega) = -T\,\Delta I_E = +\frac{\Mpl^2}{2} \int_{r_+}^\infty dr \int_{-1}^{1} dx\,(2\pi)(r^2 + a^2 x^2)\,\Delta\mathcal{L}_L.
+    \label{eq:delta_G}
+  \end{equation}
+\end{itemize}
+
+\subsection{Explicit Scope Boundaries}
+\begin{remark}[Perturbative EFT, Near-Extremal, and Eikonal Scope Guardrails]
+\label{rem:scope}
+\begin{enumerate}
+  \item \emph{Weak-coupling EFT validity:} First-order Reall--Santos free-energy positivity $-\Delta G(T, \Omega) \ge 0$ applies in the weakly coupled EFT regime $r_+ \gg \ell$ ($\ell^2 M / r_+^3 \ll 1$), before higher-order operators or one-loop $\log(M/\Mpl)$ graviton corrections compete.
+  \item \emph{Near-extremal boundary layer:} At fixed $(M, J)$, the Reall--Santos identity $\Delta S(M, J) = -\beta\,\Delta G(T, \Omega) = \frac{8\pi M}{1-u^2}(-\Delta G)$ acquires a factor $\beta \propto (1-u^2)^{-1}$ that diverges as $u \to 1$ ($T_H \to 0$). Thus first-order fixed-$(M,J)$ entropy perturbation theory breaks down inside the narrow near-extremal boundary layer $1-\chi \lesssim (\ell/M)^{2n-2}$, where the finite physical observable is $-\Delta G(T \to 0, \Omega_H) \propto \Delta(J/M^2)_{\mathrm{ext}} \ge 0$ (the extremality shift). Crucially, all sub-extremal worst spins discovered here ($u_{\mathrm{worst}} \in [0.610, 0.628]$, $\chi \in [0.889, 0.900]$, where $1 - u^2 \in [0.606, 0.628]$) lie well outside this boundary layer, strictly inside perturbative fixed-$(M,J)$ validity.
+  \item \emph{Eikonal geometric-optics regime:} Quartic graviton dispersion holds for $1/r_+ \ll \omega \ll M_{\mathrm{UV}}$ with $\ell^6 \bar{W}^2 \omega^2 \ll 1$. Cubic $I_3, \It$ vanish identically at $\mathcal{O}(k^4)$ on null backgrounds and enter only at subleading $\mathcal{O}(\omega^0)$ order.
+\end{enumerate}
+\end{remark}
+
+% ============================================================================
+\section{Exact All-Spin Reall--Santos Thermodynamics and Palindromic Factorization}
+\label{sec:reall_santos}
+% ============================================================================
+
+\subsection{Petrov Type-D Kerr Weyl Scalars and Direct 4D Control}
+The Kerr metric~\cite{Kerr1963} in Boyer--Lindquist coordinates $(t, r, \theta, \phi)$ has $\Sigma = r^2 + a^2\cos^2\theta$ and $\Delta = r^2 - 2Mr + a^2$, and is algebraically special of Petrov Type~D with unique non-vanishing Newman--Penrose Weyl scalar
+\begin{equation}
+  \Psi_2 = -\frac{M}{(r - i a\cos\theta)^3}.
+  \label{eq:psi2}
+\end{equation}
+All four Lorentzian Weyl scalars in Eqs.~\eqref{eq:quartic_invs}--\eqref{eq:cubic_invs} reduce algebraically to real and imaginary parts of powers of $\Psi_2$:
+\begin{equation}
+  C + i\Ct = 48\,\Psi_2^2, \qquad I_3 + i\It = -96\,\Psi_2^3 \quad \text{(up to dual orientation sign)}.
+  \label{eq:weyl_psi2}
+\end{equation}
+As \textbf{Control~1} (\texttt{verify/m9\_kerr\_exact\_entropy\_and\_weyl.py}), we directly construct the 4D Boyer--Lindquist metric, Christoffel symbols, Riemann tensor, Weyl tensor, and left-dual Weyl tensor at the generic off-equatorial point $(M, a, r, \theta) = (1.3, 0.73, 2.4, 0.87)$ via exact symbolic differentiation and full 4D tensor contraction. The Ricci tensor vanishes to $\max |R_{\mu\nu}| = 1.49\times 10^{-13}$, and all four invariants agree with Eq.~\eqref{eq:weyl_psi2} to machine precision:
+\begin{equation}
+  \varepsilon_C = 1.47\times 10^{-14}, \quad \varepsilon_{\Ct} = 2.23\times 10^{-15}, \quad \varepsilon_{I_3} = 6.67\times 10^{-14}, \quad \varepsilon_{\It} = 7.95\times 10^{-15}.
+  \label{eq:ctrl1}
+\end{equation}
+In particular, at $a = 0$ (Schwarzschild), $\Psi_2 = -M/r^3$ gives $C = 48 M^2/r^6 > 0$, $\Ct = 0$, $I_3 = +96 M^3/r^9 > 0$, and $\It = 0$.
+
+\subsection{Exact Elementary Closed Forms via Complex Factorization}
+Parametrize the Kerr spin by the dimensionless horizon ratio $u = a/r_+ \in [0, 1]$, so that
+\begin{equation}
+  \chi = \frac{a}{M} = \frac{2u}{1+u^2}, \qquad r_+ = \frac{2M}{1+u^2}, \qquad \beta = \frac{1}{T_H} = \frac{8\pi M}{1-u^2}.
+  \label{eq:kerr_u_param}
+\end{equation}
+Rescaling $r = r_+ \rho$ ($\rho \in [1, \infty)$) and $x = \cos\theta \in [-1, 1]$, and defining the complex coordinate $z = \rho - i u x$, the Boyer--Lindquist volume factorizes identically as $\rho^2 + u^2 x^2 = z \bar{z}$. Every exterior Weyl integral therefore collapses to an elementary integral of $z^{-(p-1)}\bar{z}^{-(q-1)}$.
+
+Normalizing the dimensionless free-energy shifts by
+\begin{equation}
+  \frac{-\Delta G(T, \Omega)}{\pi \Mpl^2 \ell^{2n-2} / M^{2n-3}} = \frac{-\Delta G(T, \Omega)}{\ell^{2n-2} / (8 G M^{2n-3})}
+\end{equation}
+---equivalently $\Delta S_{\mathrm{Schw}} = \frac{\pi \ell^4 \alpha_3}{G M^2}\cdot\frac{1}{2} + \frac{\pi \ell^6 c_1}{G M^4}$ at $u=0$---the parity-odd terms $\It$ and $C\Ct$ integrate to zero identically by equatorial reflection symmetry $x \to -x$, while the three parity-even exterior integrals evaluate in closed elementary form:
+
+\begin{theorem}[Exact All-Spin Reall--Santos Integrals and Palindromic Factorization]
+\label{thm:rs_exact}
+For all $u = a/r_+ \in [0, 1]$, the exact dimensionless exterior Kerr free-energy integrals are:
+\begin{align}
+  J_{I_3}(u) &= -\frac{u^6 - 21 u^4 + 35 u^2 - 7}{14}, \label{eq:JI3_exact}\\
+  J_{C^2}(u) + J_{\Ct^2}(u) &= \frac{315(u^2 - 1)(u^2 + 1)^{10}(u^4 + 1)}{1024\,u^9}\arctan(u) \nonumber\\
+  &\quad + \frac{3(u^2+1)^6\left(105 u^{12} + 280 u^{10} + 231 u^8 + 48 u^6 + 231 u^4 + 280 u^2 + 105\right)}{1024\,u^8}, \label{eq:Jsum_exact}\\
+  J_{C^2}(u) - J_{\Ct^2}(u) &= \frac{(u^4 - 10 u^2 + 5)(5 u^4 - 10 u^2 + 1)}{5}. \label{eq:Jdiff_exact}
+\end{align}
+\end{theorem}
+
+\noindent Notice the remarkable structural consequences of Eqs.~\eqref{eq:JI3_exact}--\eqref{eq:Jdiff_exact}:
+\begin{enumerate}
+  \item \textbf{Exact Cubic Heptagon Sign-Flip and Sub-Extremal Global Minimum:} Because $-u(u^6 - 21 u^4 + 35 u^2 - 7) = 7u - 35u^3 + 21u^5 - u^7 = \operatorname{Im}[(1 + iu)^7]$, the unique root of $J_{I_3}(u)$ on $(0, 1)$ is the exact heptagon tangent
+  \begin{equation}
+    u^* = \tan\!\left(\frac{\pi}{7}\right) = 0.4815746188 \iff \chi^* = \sin\!\left(\frac{2\pi}{7}\right) = 0.7818314825.
+    \label{eq:ustar}
+  \end{equation}
+  At the endpoints $J_{I_3}(0) = +\frac{1}{2}$ and $J_{I_3}(1) = -\frac{4}{7} \approx -0.571429$. Moreover, $J'_{I_3}(u) = -u(3u^4 - 42u^2 + 35)/7$ vanishes inside $(0, 1)$ at
+  \begin{equation}
+    u_{\min}^2 = 7 - \frac{4\sqrt{21}}{3} \quad (u_{\min} = 0.94334462,\; \chi_{\min} = 0.99830159),
+  \end{equation}
+  yielding an exact global minimum $J_{I_3,\min} = 32 - \frac{64\sqrt{21}}{9} = -0.58720494 < -\frac{4}{7}$ strictly below the extremal value (Lean Theorem~3).
+  \item \textbf{Exact Extremal $\pi$-Cancellation:} The rational numerator in Eq.~\eqref{eq:Jsum_exact} is palindromic in $u^2$, and the overall factor $(u^2 - 1)$ multiplying $\arctan(u)$ \emph{annihilates $\arctan(1) = \pi/4$ identically} at extremality $u = 1$ (Lean Theorem~4). Consequently, all extremal quartic coefficients are exact rationals (Lean Theorem~5):
+  \begin{equation}
+    J_{C^2}(1) + J_{\Ct^2}(1) = 240, \qquad J_{C^2}(1) - J_{\Ct^2}(1) = \frac{16}{5} \implies J_{C^2}(1) = \frac{608}{5}, \qquad J_{\Ct^2}(1) = \frac{592}{5},
+    \label{eq:quartic_ext}
+  \end{equation}
+  with extremal ratio $J_{\Ct^2}(1)/J_{C^2}(1) = \frac{37}{38} = 0.973684$.
+  \item \textbf{Parity-Odd Dominance Window ($J_{\Ct^2} > J_{C^2}$):} Because the two quartic factors of $J_{C^2}(u) - J_{\Ct^2}(u)$ in Eq.~\eqref{eq:Jdiff_exact} vanish at $u = \tan(\pi/10) = 0.324920$ ($\chi = 0.587785$) and $u = \tan(\pi/5) = 0.726543$ ($\chi = 0.951057$), the parity-odd integral strictly exceeds the parity-even integral across the entire intermediate-spin window
+  \begin{equation}
+    \tan\!\left(\frac{\pi}{10}\right) < u < \tan\!\left(\frac{\pi}{5}\right) \iff 0.58779 < \chi < 0.95106.
+    \label{eq:inversion_window}
+  \end{equation}
+  Continuous optimization (\texttt{scipy.optimize.minimize\_scalar}, $\texttt{xatol} = 10^{-14}$) locates the peak ratio at
+  \begin{equation}
+    \max_{u \in [0, 1]} \frac{J_{\Ct^2}(u)}{J_{C^2}(u)} = 1.270543 \quad \text{at } u = 0.450602\;(\chi = 0.749104),
+    \label{eq:ratio_peak}
+  \end{equation}
+  tightening all-spin quartic free-energy positivity $c_1 J_{C^2}(u) + c_2 J_{\Ct^2}(u) \ge 0$ from the extremal-only constraint $c_2 \ge -\frac{38}{37} c_1 \approx -1.0270\,c_1$ to $\mathbf{c_2 \ge -0.787065\,c_1}$ (certified in Lean Theorem~6 at $u = 9/20$ as $J_{\Ct^2}/J_{C^2} > 1.27$, $c_2 > -\frac{100}{127}c_1$).
+\end{enumerate}
+
+As \textbf{Control~2} (\texttt{verify/m9\_kerr\_master\_verification.py}), Table~\ref{tab:quadrature} compares Eqs.~\eqref{eq:JI3_exact}--\eqref{eq:Jdiff_exact} against direct 2D adaptive quadrature (\texttt{scipy.integrate.dblquad}, $t = 1/\rho \in (0, 1], x \in [0, 1]$) across six spins spanning $u \in [10^{-4}, 0.999]$. The worst-case relative discrepancy is $\mathbf{6.661\times 10^{-16}}$.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$u = a/r_+$ & $\chi = a/M$ & $J_{I_3}(u)$ & $J_{C^2}(u)$ & $J_{\Ct^2}(u)$ & $J_{\Ct^2}/J_{C^2}$ & $\varepsilon_{I_3}$ & $\varepsilon_{C^2}$ & $\varepsilon_{\Ct^2}$ \\
+\midrule
+$10^{-4}$ & $2.000\times 10^{-4}$ & $+0.500000$ & $1.000000$ & $9.818\times 10^{-8}$ & $9.818\times 10^{-8}$ & $1.67\times 10^{-16}$ & $6.66\times 10^{-16}$ & $3.97\times 10^{-23}$ \\
+$0.2500$ & $0.470588$ & $+0.349592$ & $0.968483$ & $0.622960$ & $0.643233$ & $5.55\times 10^{-17}$ & $0.0$ & $1.11\times 10^{-16}$ \\
+$0.4816$ ($u^*$) & $0.781831$ & $-2.74\times 10^{-17}$ & $2.219325$ & $2.793720$ & $1.258815$ & $9.33\times 10^{-17}$ & $2.00\times 10^{-16}$ & $0.0$ \\
+$0.7000$ & $0.939597$ & $-0.373254$ & $11.147444$ & $11.331064$ & $1.016472$ & $5.55\times 10^{-17}$ & $1.59\times 10^{-16}$ & $0.0$ \\
+$0.9000$ & $0.994475$ & $-0.578810$ & $54.401327$ & $52.534432$ & $0.965683$ & $0.0$ & $1.31\times 10^{-16}$ & $0.0$ \\
+$0.9990$ & $0.9999995$ & $-0.571995$ & $120.622770$ & $117.435583$ & $0.973577$ & $4.44\times 10^{-16}$ & $4.71\times 10^{-16}$ & $3.63\times 10^{-16}$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Control~2:} Direct 2D numerical quadrature (\texttt{scipy.integrate.dblquad}) versus the exact closed forms of Theorem~\ref{thm:rs_exact} across six Kerr spins (\texttt{verify/m9\_kerr\_master\_results.json}, $\max\varepsilon = 6.661\times 10^{-16}$). Note the sign flip of $J_{I_3}$ at $u^* = \tan(\pi/7)$ and the parity-odd inversion $J_{\Ct^2} > J_{C^2}$ at $u = u^*$ and $u = 0.7$.}
+\label{tab:quadrature}
+\end{table}
+
+% ============================================================================
+\section{Sub-Extremal Spin Tightening and the Species-Scale Bootstrap}
+\label{sec:species_bootstrap}
+% ============================================================================
+
+Combining the cubic and quartic contributions in Eq.~\eqref{eq:delta_G}, all-spin free-energy positivity $-\Delta G_{\mathrm{Kerr}}(M, u) \ge 0$ for $u \in [0, 1]$ reads:
+\begin{equation}
+  \alpha_3\, J_{I_3}(u) + \left(\frac{\ell}{M}\right)^2 \left[c_1 J_{C^2}(u) + c_2 J_{\Ct^2}(u)\right] \ge 0 \qquad \forall\, u \in [0, 1].
+  \label{eq:allspin_pos}
+\end{equation}
+Because $J_{I_3}(0) = +\frac{1}{2} > 0$ while $J_{I_3}(u) < 0$ for all $u \in (u^*, 1]$, any nonzero cubic coupling $\alpha_3 \neq 0$ faces a two-sided upper bound on the black hole mass $M/\ell$:
+\begin{itemize}
+  \item If $\alpha_3 < 0$, the Schwarzschild limit ($u = 0$) enforces $M^2/\ell^2 \le 2 c_1 / |\alpha_3|$.
+  \item If $\alpha_3 > 0$, every spin $u \in (u^*, 1]$ enforces
+  \begin{equation}
+    \frac{M^2}{\ell^2} \le \frac{c_1 J_{C^2}(u) + c_2 J_{\Ct^2}(u)}{\alpha_3\,[-J_{I_3}(u)]}.
+    \label{eq:mass_ceiling_u}
+  \end{equation}
+\end{itemize}
+
+\begin{theorem}[Macroscopic All-Spin $\alpha_3 = 0$ No-Go and Sub-Extremal Spin Tightening]
+\label{thm:spin_tightening}
+Let $c_1, c_2 \ge 0$ with $c_1 + c_2 > 0$.
+\begin{enumerate}
+  \item \emph{(Macroscopic No-Go, Lean Theorem~8):} If Eq.~\eqref{eq:allspin_pos} holds for all spins $u \in [0, 1]$ and arbitrarily large macroscopic EFT-valid black holes ($M/\ell \to \infty$), then $\alpha_3 = 0$ identically.
+  \item \emph{(Sub-Extremal Spin Tightening, Lean Theorem~7):} For $\alpha_3 > 0$, the sharpest upper bound in Eq.~\eqref{eq:mass_ceiling_u} is \emph{not} attained at extremal Kerr ($u = 1$), where $J_{C^2}(1) = 608/5$ and $J_{\Ct^2}(1) = 592/5$ grow rapidly relative to $|J_{I_3}(1)| = 4/7$. Instead, the ratio $-J_{I_3}(u) / [c_1 J_{C^2}(u) + c_2 J_{\Ct^2}(u)]$ attains a sharp interior maximum at $u_{\mathrm{worst}} \in [0.610, 0.628]$ ($\chi_{\mathrm{worst}} \in [0.889, 0.900]$), tightening the $M^2$ ceiling over the extremal-only estimate by \textbf{8.661$\times$} (pure $c_1$), \textbf{8.148$\times$} (isospectral $c_1 = c_2$), and \textbf{7.715$\times$} (pure $c_2$).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:spin_tightening} collects the exact continuous optimization results (\texttt{xatol} $= 10^{-14}$) across all four benchmark slices.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Quartic Slice & $u_{\mathrm{worst}}$ ($\chi_{\mathrm{worst}}$) & $\max(-J_{I_3}/\mathrm{denom})$ & Extremal ($u=1$) Value & Tightening ($M^2$ / $M$) & $M_{\max}/\ell$ ($\alpha_3 = +c$) \\
+\midrule
+Pure $c_1$ ($c_2 = 0$) & $0.610263$ ($0.889324$) & $0.040698$ & $5/1064 = 0.004699$ & $\mathbf{8.661\times}$ / $\mathbf{2.943\times}$ & $\mathbf{4.957}$ (vs.\ $14.588$) \\
+Isospectral ($c_1 = c_2$) & $0.619051$ ($0.895084$) & $0.019399$ & $1/420 = 0.002381$ & $\mathbf{8.148\times}$ / $\mathbf{2.854\times}$ & $\mathbf{7.180}$ (vs.\ $20.494$) \\
+Pure $c_2$ ($c_1 = 0$) & $0.627524$ ($0.900459$) & $0.037234$ & $5/1036 = 0.004826$ & $\mathbf{7.715\times}$ / $\mathbf{2.778\times}$ & $\mathbf{5.182}$ (vs.\ $14.394$) \\
+Negative $\alpha_3 < 0$ ($c_2 = 0$) & $0.000000$ ($0.000000$) & $0.500000$ & --- & Schwarzschild-dominated & $\mathbf{1.414}$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Sub-extremal spin tightening of the all-spin Kerr free-energy positivity bound for $\alpha_3 \neq 0$ (\texttt{minimize\_scalar}, $\texttt{xatol} = 10^{-14}$). For $\alpha_3 < 0$ (last row), the analytic maximum of $J_{I_3}(u)/J_{C^2}(u) = \frac{1}{2} - \frac{31}{22}u^2 + \mathcal{O}(u^4)$ lies exactly at Schwarzschild $u = 0$.}
+\label{tab:spin_tightening}
+\end{table}
+
+\paragraph{Concrete Species-Scale Example.} Consider a gravitational EFT with natural $\mathcal{O}(1)$ Wilson coefficients at the species scale $\ell = 1/\Lsp$~\cite{Dvali2010}, setting $\alpha_3 = c_1 = 1$ and $c_2 = 0$. Checking $-\Delta G \ge 0$ naively at extremal Kerr ($u = 1$) yields $M \le \sqrt{212.8}\,\ell = 14.588\,\ell$. Evaluating Eq.~\eqref{eq:mass_ceiling_u} at the sub-extremal spin $\chi = 0.8893$ ($u = 0.6103$, where $1 - u^2 = 0.6276$ lies well outside the near-extremal boundary layer of Remark~\ref{rem:scope}) immediately collapses the ceiling to $\mathbf{M \le 4.957\,\ell}$ ($2.943\times$ tighter in $M$, $8.661\times$ tighter in $M^2$). Across every slice in Table~\ref{tab:spin_tightening}, natural $\mathcal{O}(1)$ cubic couplings fail all-spin Kerr positivity for \emph{every} macroscopic EFT-valid black hole ($M \gtrsim 7.2\,\ell$), echoing the CEMZ causality suppression of cubic gravitational couplings~\cite{CEMZ2016} from purely thermodynamic spinning-horizon consistency.
+
+% ============================================================================
+\section{Spinning Kerr Eikonal Birefringence and Equivalence to the 4D EFT-Hedron}
+\label{sec:eikonal}
+% ============================================================================
+
+\subsection{Lorentzian Second-Variation Sign Check and Cubic \texorpdfstring{$\mathcal{O}(k^4)$}{O(k\^{}4)} Null-Vanishing}
+Consider a high-frequency transverse-traceless (TT) graviton perturbation $h_{ab}(x) = \sum_{A \in \{+, \times\}} \phi_A(x)\,\varepsilon^{(A)}_{ab}$ propagating along a null geodesic with wavevector $k^a$ on a Ricci-flat Kerr background, where the two polarization tensors are built from an orthonormal spacelike screen basis $\{e_1^a, e_2^a\}$ orthogonal to $k^a$:
+\begin{equation}
+  \varepsilon^{(+)}_{ab} = \frac{e_{1a} e_{1b} - e_{2a} e_{2b}}{\sqrt{2}}, \qquad \varepsilon^{(\times)}_{ab} = \frac{e_{1a} e_{2b} + e_{2a} e_{1b}}{\sqrt{2}}, \qquad \varepsilon^{(A)}_{ab} \varepsilon^{(B)ab} = \delta^{AB}.
+  \label{eq:tt_pols}
+\end{equation}
+In the eikonal limit ($k \gg r_+^{-1}$), the leading perturbation of the Weyl tensor is
+\begin{equation}
+  \delta W^{(A)}_{abcd} = -\frac{1}{2}\left(k_a k_c \varepsilon^{(A)}_{bd} - k_a k_d \varepsilon^{(A)}_{bc} - k_b k_c \varepsilon^{(A)}_{ad} + k_b k_d \varepsilon^{(A)}_{ac}\right).
+  \label{eq:delta_W}
+\end{equation}
+
+Two essential controls fix the structure and sign of the eikonal dispersion relation without ambiguity:
+\begin{itemize}
+  \item \textbf{Control~4 (Lorentzian Second-Variation Sign Check):} In \texttt{verify/verify\_m9\_eikonal\_\allowbreak sign\_and\_species.py}, expanding $\sqrt{-g} R$ symbolically in SymPy to $\mathcal{O}(\epsilon^2)$ for the normalized TT plane wave $h_{xy}(t, z) = \frac{\epsilon}{\sqrt{2}}\sin(\omega t - k_z z)$ in signature $(-, +, +, +)$ gives the exact cycle-averaged Einstein--Hilbert quadratic Lagrangian
+  \begin{equation}
+    \frac{\langle \mathcal{L}_{\mathrm{EH}}^{(2)} \rangle}{\epsilon^2} = +\frac{1}{8}\left(\omega^2 - k_z^2\right)
+    \label{eq:eh_sign}
+  \end{equation}
+  (\texttt{coeff\_om2 = 1/8}, \texttt{coeff\_kz2 = -1/8}). Combining this with the quartic second variation $\frac{1}{2}\ell^6 \phi_A M_{AB} \phi_B$ fixes the Euler--Lagrange dispersion relation unambiguously to
+  \begin{equation}
+    \omega_{\mathrm{loc}}^2 = k_{\mathrm{loc}}^2 - 2\ell^6 \lambda_\pm \implies c_{\mathrm{phase},\pm}^2 = 1 - \frac{2\ell^6 \lambda_\pm}{\wloc^2} \le 1 \iff \lambda_\pm \ge 0.
+    \label{eq:dispersion_sign}
+  \end{equation}
+  \item \textbf{Control~5 (Direct 4D Cubic $\mathcal{O}(k^4)$ Null-Vanishing; \texttt{verify/m9\_kerr\_master\_\allowbreak verification.py}):} Directly contracting the full $2\times 2$ second-variation Hessians $H_{I_3}$ and $H_{\It}$ formed from Eq.~\eqref{eq:delta_W} against the exact 4D Kerr Weyl tensor across all four geodesic classes yields
+  \begin{equation}
+    \max |H_{I_3}| = 4.00\times 10^{-15}, \qquad \max |H_{\It}| = 2.14\times 10^{-15}
+    \label{eq:cubic_vanish}
+  \end{equation}
+  (Table~\ref{tab:eikonal_4d}). This confirms exact Petrov Type-N $k^2 = 0$ cancellation: cubic Weyl operators $I_3, \It$ contribute strictly zero at $\mathcal{O}(k^4)$ ($\mathcal{O}(\omega^2)$), so quartic $W^4$ operators govern the leading high-frequency birefringence universally on Kerr.
+\end{itemize}
+
+\subsection{Walker--Penrose Screen Factorization and Exact IFF Equivalence}
+Contracting Eq.~\eqref{eq:delta_W} with the background Kerr Weyl and left-dual Weyl tensors defines two real screen two-vectors
+\begin{equation}
+  V_A = -4 W_{acbd} k^a k^b \varepsilon^{(A)cd}, \qquad \tilde{V}_A = -4 \Wt_{acbd} k^a k^b \varepsilon^{(A)cd} \qquad (A \in \{+, \times\}),
+  \label{eq:V_Vt}
+\end{equation}
+in terms of which the $2\times 2$ quartic eikonal matrix entering Eq.~\eqref{eq:dispersion_sign} is
+\begin{equation}
+  M_{AB} = 2 c_1 V_A V_B + 2 c_2 \tilde{V}_A \tilde{V}_B + c_3 \left(V_A \tilde{V}_B + \tilde{V}_A V_B\right).
+  \label{eq:M_2x2}
+\end{equation}
+In the complex null screen vector $m^a = (e_1^a + i e_2^a)/\sqrt{2}$, the optical Weyl scalar $\Psi_0^{(k)} = W_{abcd} k^a m^b k^c m^d$ is fixed along any Kerr null geodesic by the Walker--Penrose quadratic Killing--Yano invariant $\KWP = Q + (L_z - a E)^2$~\cite{WalkerPenrose1970}:
+\begin{equation}
+  \left|\Psi_0^{(k)}\right|^2 = \frac{9 M^2 \KWP^2}{\Sigma^5} = \frac{9 M^2 \left[Q + (L_z - a E)^2\right]^2}{(r^2 + a^2\cos^2\theta)^5}.
+  \label{eq:psi0_wp}
+\end{equation}
+By self-duality of the complex Weyl tensor, $\tilde{V}$ is an exact $90^\circ$ rotation of $V$ in the polarization plane, yielding the exact algebraic identities
+\begin{equation}
+  V \cdot \tilde{V} = 0, \qquad |V|^2 = |\tilde{V}|^2 = 32\left|\Psi_0^{(k)}\right|^2, \qquad |V_+ \tilde{V}_\times - V_\times \tilde{V}_+| = |V|^2.
+  \label{eq:V_identities}
+\end{equation}
+In the orthonormal Walker--Penrose polarization basis $\{V/|V|, \tilde{V}/|\tilde{V}|\}$, Eq.~\eqref{eq:M_2x2} becomes simply
+\begin{equation}
+  M = 32\left|\Psi_0^{(k)}\right|^2 \begin{pmatrix} 2 c_1 & c_3 \\ c_3 & 2 c_2 \end{pmatrix},
+  \label{eq:M_wp_basis}
+\end{equation}
+whose eigenvalues yield the exact spinning-Kerr eikonal dispersion relation:
+\begin{equation}
+  c_{\mathrm{phase},\pm}^2 = 1 - \frac{64\ell^6\left|\Psi_0^{(k)}\right|^2}{\wloc^2}\left[(c_1 + c_2) \pm \sqrt{(c_1 - c_2)^2 + c_3^2}\right].
+  \label{eq:kerr_dispersion}
+\end{equation}
+
+\begin{theorem}[Exact Equivalence of Spinning Kerr Eikonal Causality and the 4D EFT-Hedron]
+\label{thm:kerr_eft_hedron}
+Along any non-principal null geodesic of a Kerr spacetime ($\KWP > 0$, hence $|\Psi_0^{(k)}|^2 > 0$):
+\begin{enumerate}
+  \item Both graviton polarizations propagate subluminally or luminally ($c_{\mathrm{phase},\pm}^2 \le 1$) \textbf{if and only if} $(c_1, c_2, c_3)$ lies inside the 4D flat-space positivity-bounds EFT-hedron cone~\cite{GruzinovKleban2007,Bellazzini2019,ArkaniHamed2021}:
+  \begin{equation}
+    c_1 \ge 0, \qquad c_2 \ge 0, \qquad 4 c_1 c_2 \ge c_3^2.
+    \label{eq:eft_hedron}
+  \end{equation}
+  \item Eikonal birefringence vanishes identically (isospectrality, $c_{\mathrm{phase},+}^2 = c_{\mathrm{phase},-}^2$) \textbf{if and only if} $c_1 = c_2$ and $c_3 = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Eq.~\eqref{eq:dispersion_sign} and Eq.~\eqref{eq:M_wp_basis}, $c_{\mathrm{phase},\pm}^2 \le 1$ holds iff the symmetric $2\times 2$ quadratic form $2c_1 x^2 + 2c_3 xy + 2c_2 y^2$ is positive semidefinite, which holds iff $c_1 \ge 0$, $c_2 \ge 0$, and $4c_1 c_2 - c_3^2 \ge 0$. The splitting vanishes iff $(c_1 - c_2)^2 + c_3^2 = 0$, i.e., $c_1 = c_2$ and $c_3 = 0$. Both equivalences are machine-checked in Lean Theorem~10 (\texttt{eikonal\_2x2\_causality\_iff\_eft\_hedron}).
+\end{proof}
+
+Table~\ref{tab:eikonal_4d} records \textbf{Control~3} and \textbf{Control~5}: direct 4D Boyer--Lindquist verification of Eqs.~\eqref{eq:psi0_wp}--\eqref{eq:kerr_dispersion} and cubic $\mathcal{O}(k^4)$ null-vanishing across all four Kerr null geodesic classes (tested at generic couplings $c_1 = 1.7, c_2 = 0.9, c_3 = 0.6$). Every identity holds to $< 3\times 10^{-15}$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Geodesic Class & $\max|R_{\mu\nu}|$ & $\varepsilon(|\Psi_0^{(k)}|^2)$ & $\varepsilon(|V|^2)$ & $|V\cdot\tilde{V}|/|V|^2$ & $\varepsilon(\lambda_\pm)$ & $\max|H_{I_3}|$ & $\max|H_{\It}|$ \\
+\midrule
+Equatorial prograde & $2.22\times 10^{-16}$ & $1.44\times 10^{-15}$ & $1.12\times 10^{-15}$ & $3.66\times 10^{-33}$ & $1.20\times 10^{-15}$ & $5.00\times 10^{-16}$ & $6.94\times 10^{-16}$ \\
+Equatorial retrograde & $4.44\times 10^{-16}$ & $4.91\times 10^{-16}$ & $6.14\times 10^{-16}$ & $1.33\times 10^{-33}$ & $5.46\times 10^{-16}$ & $9.37\times 10^{-17}$ & $4.08\times 10^{-17}$ \\
+Polar orbit ($L_z=0$) & $2.22\times 10^{-16}$ & $2.18\times 10^{-15}$ & $1.75\times 10^{-15}$ & $6.39\times 10^{-17}$ & $2.37\times 10^{-15}$ & $8.47\times 10^{-16}$ & $7.41\times 10^{-16}$ \\
+Generic inclined & $6.11\times 10^{-16}$ & $2.77\times 10^{-15}$ & $2.94\times 10^{-15}$ & $1.45\times 10^{-16}$ & $2.88\times 10^{-15}$ & $4.00\times 10^{-15}$ & $2.14\times 10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Controls~3 and~5:} Direct 4D Boyer--Lindquist verification of the Walker--Penrose eikonal polarization matrix (Eqs.~\eqref{eq:psi0_wp}--\eqref{eq:kerr_dispersion}) and $\mathcal{O}(k^4)$ cubic Weyl null-vanishing across all four Kerr geodesic families (\texttt{verify/m9\_kerr\_master\_results.json}).}
+\label{tab:eikonal_4d}
+\end{table}
+
+% ============================================================================
+\section{Three-Observable Kerr Light-Ring Atlas and Sub-Extremal QNM Turnover}
+\label{sec:light_rings}
+% ============================================================================
+
+Evaluating quartic birefringence on circular equatorial and spherical polar Kerr photon orbits~\cite{BardeenPressTeukolsky1972,Teo2003} reveals a crucial physical separation between three distinct observables that coincide in Schwarzschild ($\chi = 0$) yet diverge qualitatively as $\chi \to 1$. Working in units $M = 1$, equatorial light rings sit at
+\begin{equation}
+  r_{\mathrm{pro/ret}} = 2\left[1 + \cos\!\left(\frac{2}{3}\arccos(\mp\chi)\right)\right], \qquad b = \frac{L_z}{E} = -\frac{r^2(r-3) + \chi^2(r+1)}{\chi(r-1)}, \qquad \hat{K} = (b - \chi)^2,
+  \label{eq:eq_lr}
+\end{equation}
+with Schwarzschild baselines $r_{\mathrm{LR}} = 3$, $b_{\mathrm{LR}} = 3\sqrt{3}$, $\hat{K} = 27$, local ZAMO blueshift $\gamma_{\mathrm{ZAMO}} = \wloc/E = \sqrt{-g^{tt}}(1 - \omega_{\mathrm{fd}} b) = \sqrt{3}$ (where $\omega_{\mathrm{fd}} = 2\chi r / A_{\mathrm{eq}}$, $A_{\mathrm{eq}} = (r^2+\chi^2)^2 - \Delta\chi^2$), and asymptotic frequency Jacobian $D_{\mathrm{asymp}} = -(g^{tt} - g^{t\phi} b) = 3$. Normalized to their Schwarzschild values, the three observables are:
+\begin{enumerate}
+  \item \textbf{Covariant Weyl Optical-Scalar Norm $|\Psi_0^{(k)}|^2 / E^4$:}
+  \begin{equation}
+    \mathcal{A}_{\mathrm{raw}}(\chi) = \frac{81\,\hat{K}^2}{r^{10}}.
+    \label{eq:A_raw}
+  \end{equation}
+  As $\chi \to 1$, the prograde orbit approaches $r_{\mathrm{pro}} \to 1, b_{\mathrm{pro}} \to 2, \hat{K}_{\mathrm{pro}} \to 1$, giving an exact \textbf{81$\times$} amplification ($60.900\times$ at the Thorne accretion limit $\chi = 0.998$~\cite{Thorne1974}), while the retrograde orbit reaches $r_{\mathrm{ret}} = 4, b_{\mathrm{ret}} = -7, \hat{K}_{\mathrm{ret}} = 64$, giving \textbf{81/256$\times$} and an exact \textbf{256$\times$} prograde-to-retrograde ratio (Lean Theorem~11).
+  \item \textbf{Local ZAMO Phase-Speed Shift $\Delta \cph^2 = -2\ell^6 \lambda_\pm / \wloc^2$:} Because $\gamma_{\mathrm{ZAMO}} = \wloc/E \to 1$ at the extremal prograde light ring (versus $\sqrt{3}$ in Schwarzschild), the local phase-speed shift is further boosted by $3/\gamma_{\mathrm{ZAMO}}^2$ (fixed $E$) or $9/\gamma_{\mathrm{ZAMO}}^4$ (fixed $\wloc$):
+  \begin{equation}
+    \mathcal{A}_{\mathrm{ZAMO},E} = \mathcal{A}_{\mathrm{raw}}\,\frac{3}{\gamma_{\mathrm{ZAMO}}^2} \xrightarrow{\chi\to 1} \mathbf{243\times}, \qquad \mathcal{A}_{\mathrm{ZAMO},\wloc} = \mathcal{A}_{\mathrm{raw}}\,\frac{9}{\gamma_{\mathrm{ZAMO}}^4} \xrightarrow{\chi\to 1} \mathbf{729\times},
+    \label{eq:A_zamo}
+  \end{equation}
+  reaching $164.18\times$ / $442.62\times$ at $\chi = 0.998$ and $716.8\times$ / $2007.0\times$ prograde/retrograde as $\chi \to 1$.
+  \item \textbf{Diffeomorphism-Invariant Asymptotic QNM / Shadow-Radius Splitting $\delta\omega_{\mathrm{QNM}}/\omega_{\mathrm{QNM}} = -\delta b/b$:} Converting the modified null dispersion $g^{\mu\nu}k_\mu k_\nu + \delta(k^2) = 0$ into the asymptotic frequency or impact-parameter shift introduces the NHEK redshift denominator $D_{\mathrm{asymp}} \propto \Delta^{-1} \sim (1-\chi)^{-1/2}$:
+  \begin{equation}
+    \mathcal{A}_{\mathrm{asymp},E} = \mathcal{A}_{\mathrm{raw}}\,\frac{3}{D_{\mathrm{asymp}}}, \qquad \mathcal{A}_{\mathrm{asymp},m} = \mathcal{A}_{\mathrm{raw}}\,\frac{81}{D_{\mathrm{asymp}}\,b^2}.
+    \label{eq:A_asymp}
+  \end{equation}
+  Unlike $\mathcal{A}_{\mathrm{raw}}$ and $\mathcal{A}_{\mathrm{ZAMO}}$, the asymptotic observable does \emph{not} saturate at $81\times$ or diverge: it undergoes a \textbf{sub-extremal turnover}, peaking at $\mathbf{28.481\times}$ ($\chi = 0.9851$, fixed azimuthal number $m$) and $\mathbf{5.936\times}$ ($\chi = 0.9686$, fixed asymptotic frequency $E$), falling to $20.084\times$ / $3.315\times$ at the Thorne limit $\chi = 0.998$, and \textbf{vanishing as $\mathcal{O}(\sqrt{1-\chi})$ as $\chi \to 1$} due to near-horizon redshift!
+\end{enumerate}
+
+For polar spherical photon orbits ($L_z = 0$, $r^3 - 3r^2 + \chi^2 r + \chi^2 = 0$~\cite{Teo2003}), extremality $\chi = 1$ factors as $(r-1)(r^2-2r-1)=0$, giving exact $\mathbb{Q}[\sqrt{2}]$ algebraic values (Lean Theorem~11): $r_{\mathrm{pol}} = 1 + \sqrt{2}$, $\hat{K}_{\mathrm{pol}} = 12 + 8\sqrt{2}$, covariant norm $128304 - 90720\sqrt{2} = 6.5456\times$ (equator) and $\frac{81}{8} - \frac{81}{16}\sqrt{2} = 2.9655\times$ (pole), and local ZAMO shifts $5.129\times / 2.606\times$ (fixed $E$) and $4.019\times / 2.290\times$ (fixed $\wloc$). Table~\ref{tab:lr_atlas} presents the complete three-observable atlas across $\chi \in [0, 1]$.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Spin $\chi$ & $r_{\mathrm{pro}}/M$ & (i) Covariant $|\Psi_0^{(k)}|^2/E^4$ & (ii) Local ZAMO $\Delta\cph^2$ Pro & (iii) Asymptotic QNM/Shadow Pro & Polar $r_{\mathrm{pol}}/M$ \\
+ & & (Pro / Ret / Ratio) & (Fixed $E$ / Fixed $\wloc$) & (Fixed $E$ / Fixed $m$) & (Raw Eq / Pole) \\
+\midrule
+$0.0000$ & $3.0000$ & $1.000\times$ / $1.0000\times$ / $1.00\times$ & $1.00\times$ / $1.00\times$ & $1.000\times$ / $1.000\times$ & $3.0000$ ($1.000\times$ / $1.000\times$) \\
+$0.5000$ & $2.3473$ & $2.668\times$ / $0.5204\times$ / $5.13\times$ & $2.85\times$ / $3.04\times$ & $2.017\times$ / $3.245\times$ & $2.8832$ ($1.403\times$ / $1.210\times$) \\
+$0.7818$ ($\chi^*$) & $1.8505$ & $6.907\times$ / $0.3877\times$ / $17.82\times$ & $8.94\times$ / $11.57\times$ & $3.633\times$ / $9.013\times$ & $2.6880$ ($2.562\times$ / $1.707\times$) \\
+$0.9000$ & $1.5579$ & $13.752\times$ / $0.3465\times$ / $39.69\times$ & $21.81\times$ / $34.58\times$ & $5.050\times$ / $16.851\times$ & $2.5600$ ($3.913\times$ / $2.185\times$) \\
+$0.9686$ (Peak $E$) & $1.3028$ & $28.120\times$ / $0.3254\times$ / $86.41\times$ & $57.02\times$ / $115.62\times$ & $\mathbf{5.936\times}$ / $26.580\times$ & $2.4650$ ($5.449\times$ / $2.658\times$) \\
+$0.9851$ (Peak $m$) & $1.2058$ & $38.320\times$ / $0.3206\times$ / $119.51\times$ & $86.97\times$ / $197.39\times$ & $5.625\times$ / $\mathbf{28.481\times}$ & $2.4390$ ($5.982\times$ / $2.810\times$) \\
+$0.9980$ (Thorne) & $1.0739$ & $\mathbf{60.900\times}$ / $0.3170\times$ / $\mathbf{192.13\times}$ & $\mathbf{164.18\times}$ / $\mathbf{442.62\times}$ & $3.315\times$ / $20.084\times$ & $2.4176$ ($6.465\times$ / $2.944\times$) \\
+$1.0000$ (Exact) & $1.0000$ & $\mathbf{81\times}$ / $\mathbf{81/256\times}$ / $\mathbf{256\times}$ & $\mathbf{243\times}$ / $\mathbf{729\times}$ & $\mathbf{0}$ / $\mathbf{0}$ ($\mathcal{O}(\sqrt{1-\chi})$) & $1+\sqrt{2}$ ($6.546\times$ / $2.966\times$) \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Three-observable spinning Kerr light-ring birefringence atlas normalized to Schwarzschild (\texttt{verify/m9\_kerr\_master\_results.json} and exact $\chi = 1$ SymPy limits). At $\chi = 1$, retrograde asymptotic shifts remain finite ($0.4068\times$ fixed $E$, $0.2242\times$ fixed $m$), prograde/retrograde ZAMO ratios reach $716.8\times$ / $2007.0\times$, and polar ZAMO shifts reach $5.129\times / 2.606\times$ (fixed $E$) and $4.019\times / 2.290\times$ (fixed $\wloc$).}
+\label{tab:lr_atlas}
+\end{table}
+
+% ============================================================================
+\section{Machine-Checked Lean 4.36.0 Formalization and Trust Boundary}
+\label{sec:lean}
+% ============================================================================
+
+\begin{sloppypar}
+All algebraic, rational-interval, quadratic-form, and covariant optical-scalar theorems of this work are machine-checked in the standalone zero-Mathlib Lean~4.36.0 file \texttt{M9\_Kerr\_W3\_W4\_Bootstrap.lean} (464 lines, 13/13 public theorems, 0 \texttt{sorry}, 0 warnings, SHA-256 \texttt{bf87154fbdbe1085\allowbreak 7776edc080b2a899\allowbreak b682ecaea3f4676a\allowbreak 08da5876ef446176}), using only standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The kernel implements a self-contained exact rational field \texttt{QRat} together with alternating Taylor partial sums \texttt{atanPartial u N} for $\arctan(u)$.
+\end{sloppypar}
+
+\paragraph{Transparent Trust Boundary.} Two minimal external analytic bridges lie outside the zero-Mathlib rational kernel and are stated explicitly: (1) in Theorems~6, 7, and~12, the real alternating-series enclosure $\texttt{atanPartial u (2k)} < \arctan(u) < \texttt{atanPartial u (2k-1)}$ for $u \in (0, 1]$ links the machine-checked rational inequalities to the real transcendental function $\arctan(u)$; and (2) in Theorems~3 and~11, exact algebraic identities over $\mathbb{Q}[\sqrt{21}]$ and $\mathbb{Q}[\sqrt{2}]$ are verified as literal ring-coordinate equalities, independently cross-checked in SymPy (\texttt{verify/verify\_m9\_eikonal\_sign\_and\_species.py}). Table~\ref{tab:lean_ledger} inventories all 13 public theorems.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+\# & Theorem Identifier (\texttt{M9KerrBootstrap.*}) & Formalized Content & Axioms \\
+\midrule
+1 & \texttt{kerr\_spin\_param\_bounds} & $(1+u^2)^2 - (2u)^2 = (1-u^2)^2 \ge 0$, $\chi(0)=0, \chi(1)=1$ & \texttt{p, C, Q} \\
+2 & \texttt{j\_i3\_exact\_values\_and\_sign\_flip} & $J_{I_3}(0)=1/2$, $J_{I_3}(1)=-4/7$, heptagon factorization, bracket $u^*\in(0.4815, 0.4816)$ & \texttt{p, C, Q} \\
+3 & \texttt{j\_i3\_global\_minimum\_exact} & Exact $\mathbb{Q}[\sqrt{21}]$ minimum $J_{I_3,\min}=32-\frac{64}{9}\sqrt{21}<-4/7$ + derivative bracket & \texttt{p, Q} \\
+4 & \texttt{quartic\_atan\_cancellation\_at\_extremality} & $A_{\mathrm{atan}}(1) = 0$, $R_{\mathrm{sum}}(1) = 240$, $J_{\mathrm{sum}}(1, \text{at1}) = 240\;\forall\,\text{at1}$ & \texttt{p, Q} \\
+5 & \texttt{quartic\_extremal\_exact\_rationals} & $D_{\mathrm{diff}}(0)=1$, $D_{\mathrm{diff}}(1)=16/5$, $J_{C^2}(1)=608/5$, $J_{\Ct^2}(1)=592/5$, ratio $37/38$ & \texttt{p, Q} \\
+6 & \texttt{quartic\_subextremal\_inversion\_window} & $D_{\mathrm{diff}}<0$ on $(\tan\frac{\pi}{10},\tan\frac{\pi}{5})$ and $J_{\Ct^2}/J_{C^2} > 1.27$ at $u=9/20$ & \texttt{p, Q} \\
+7 & \texttt{subextremal\_spin\_tightening\_theorem} & Certifies $>8.66\times$ (pure $c_1$), $>8.14\times$ ($c_1=c_2$), $>7.71\times$ (pure $c_2$) tightening & \texttt{p, Q} \\
+8 & \texttt{all\_spin\_macroscopic\_alpha3\_nogo} & All-spin positivity for all $N = M^2/\ell^2 > 0$ forces $\alpha_3 = 0$ identically & \texttt{p, C, Q} \\
+9 & \texttt{all\_spin\_mass\_ceiling\_two\_sided} & Quantitative two-sided $M^2/\ell^2$ ceilings for $\alpha_3 < 0$ and $\alpha_3 > 0$ & \texttt{p, C, Q} \\
+10 & \texttt{eikonal\_2x2\_causality\_iff\_eft\_hedron} & Exact IFF: $2\times 2$ PSD $\iff c_1,c_2\ge 0 \wedge c_3^2\le 4c_1 c_2$; isospectral $\iff c_1=c_2\wedge c_3=0$ & \texttt{p, C, Q} \\
+11 & \texttt{kerr\_light\_ring\_extremal\_amplification} & Covariant $|\Psi_0^{(k)}|^2/E^4$: $1\times$, $81\times$, $81/256\times$, $256\times$, and $\mathbb{Q}[\sqrt{2}]$ polar limits & \texttt{p, C, Q} \\
+12 & \texttt{m9\_sign\_flip\_quartic\_positivity} & At $u^* \approx 0.4816$: $J_{C^2} > 2.2$, $J_{\Ct^2} > 2.7$, and $J_{\Ct^2} > J_{C^2}$ & \texttt{p, Q} \\
+13 & \texttt{m9\_non\_vacuity\_witness} & Constructive witnesses verifying non-vacuity of every conditional theorem & \texttt{p, C, Q} \\
+\bottomrule
+\end{tabularx}
+\caption{Complete ledger of the 13 machine-checked public theorems in \texttt{M9\_Kerr\_W3\_W4\_Bootstrap.lean} (Lean~4.36.0, 0 \texttt{sorry}, 0 warnings). Axiom abbreviations: \texttt{p} = \texttt{propext}, \texttt{C} = \texttt{Classical.choice}, \texttt{Q} = \texttt{Quot.sound}.}
+\label{tab:lean_ledger}
+\end{table}
+
+% ============================================================================
+\section{Methodology, Provenance Disclosure, and Blind-Critic Audit}
+\label{sec:disclosure}
+% ============================================================================
+
+\paragraph{AI Provenance Disclosure.} All mathematical derivations, symbolic integrations, four-dimensional tensor verifications, Lean~4.36.0 formal proofs, verification scripts, and manuscript prose in this repository were generated autonomously by AI research agents. Human involvement (Josh Roberts) was restricted strictly to supplying high-level problem framing and epistemic/verification heuristics, and curating the resulting standalone repository; there is no human authorship of derivations, proofs, code, or text. This artifact has not yet undergone human peer review.
+
+\paragraph{Independent Blind-Critic Certification.} Prior to packaging, all source artifacts underwent a two-pass independent Blind-Critic audit (\texttt{audit/CRITIC\_M9\_SIGNOFF.md}) verifying: (i) clean compilation and exact SHA-256 parity of \texttt{M9\_Kerr\_W3\_W4\_Bootstrap.lean}, (ii) clean-room re-execution of the 4D Boyer--Lindquist, 2D quadrature, Lorentzian sign, cubic $\mathcal{O}(k^4)$ null-vanishing, and three-observable light-ring calculations (matching across all 12 tabulated spins to $\max\text{rel.\ diff.} = 2.621\times 10^{-14}$), and (iii) exact action/sign/scope consistency. The final sign-off certifies \textbf{0 residual P0, 0 residual P1, and 0 residual P2 defects}.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+
+Extending the four-dimensional vacuum gravity EFT beyond Schwarzschild, extremality, and the isospectral slice uncovers tight algebraic harmony between black hole thermodynamics, strong-field causal propagation, and flat-space S-matrix positivity. Exact palindromic closed forms show that intermediate sub-extremal Kerr spins ($0.588 < \chi < 0.951$)---well inside the perturbative fixed-$(M,J)$ regime---dominate both the parity-odd quartic positivity bound ($c_2 \ge -0.787065\,c_1$) and the cubic species-scale mass ceiling ($8.661\times$ tighter in $M^2$ than extremal Kerr, collapsing natural $\alpha_3 \sim c_1$ black holes to $M \le 4.957\,\ell$ and forcing $\alpha_3 = 0$ macroscopically). Simultaneously, spinning Kerr eikonal causality across every null geodesic class is algebraically identical to the 4D flat-space EFT-hedron cone, while spinning light-ring birefringence cleanly separates local curvature enhancement ($81\times$ covariant Weyl norm, $243\times / 729\times$ local ZAMO) from asymptotic ringdown/shadow observables, whose NHEK-redshift turnover places the optimal observational window strictly below extremality at $\chi \approx 0.969\text{--}0.985$.
+
+\clearpage
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,23 @@
+{
+  "title": "Spinning Kerr Cubic and Quartic Weyl Eikonal Birefringence, All-Spin Reall-Santos Entropy Positivity, and the Species-Scale Bootstrap",
+  "upload_type": "software",
+  "description": "AI-generated research artifact (heuristic guidance and curation: Josh Roberts; zero human authorship of mathematical derivations, Lean 4.36.0 proofs, Python verification scripts, or manuscript prose; not yet human peer-reviewed). Exact all-spin Reall-Santos thermodynamics, full non-isospectral 4D Kerr eikonal graviton birefringence, three-observable Kerr light-ring atlas (covariant Weyl norm, local ZAMO phase speed, and asymptotic QNM/shadow splitting with sub-extremal NHEK turnover), and species-scale bootstrap for the complete five-operator 4D vacuum gravity EFT (cubic and quartic Weyl operators). Includes a journal-ready manuscript (paper/main.pdf), exact 4D Boyer-Lindquist / 2D quadrature / SymPy Lorentzian verification engines (ALL_CONTROLS_PASSED = True), Blind-Critic Pass 2 certification (0 P0 / 0 P1 / 0 P2), and a standalone zero-Mathlib Lean 4.36.0 formal proof archive (M9_Kerr_W3_W4_Bootstrap.lean, 464 LOC, 13/13 public theorems, 0 sorry). Code and Lean proofs are licensed Apache-2.0; manuscript and audit prose are CC-BY-4.0.",
+  "creators": [
+    {
+      "name": "Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts)"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "kerr black hole",
+    "higher-curvature gravity",
+    "effective field theory of gravity",
+    "reall-santos entropy positivity",
+    "graviton birefringence",
+    "eft-hedron positivity bounds",
+    "quasinormal modes",
+    "species scale",
+    "lean 4 formal verification"
+  ],
+  "notes": "Provenance: All derivations, Lean 4.36.0 proofs, Python verification scripts, and prose were generated autonomously by AI research agents guided strictly by human-supplied reasoning and verification heuristics (Josh Roberts). Dual license: Apache-2.0 (code/Lean) and CC-BY-4.0 (manuscript/prose)."
+}

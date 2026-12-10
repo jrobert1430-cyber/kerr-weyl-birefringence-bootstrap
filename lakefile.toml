@@ -1,0 +1,5 @@
+name = "kerr_weyl_birefringence_bootstrap"
+defaultTargets = ["M9_Kerr_W3_W4_Bootstrap"]
+
+[[lean_lib]]
+name = "M9_Kerr_W3_W4_Bootstrap"
