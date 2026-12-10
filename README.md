@@ -1,7 +1,9 @@
 # Spinning Kerr Cubic and Quartic Weyl Eikonal Birefringence, All-Spin Reall–Santos Entropy Positivity, and the Species-Scale Bootstrap (`DOI-68`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25071154.svg)](https://doi.org/10.5281/zenodo.25071154)
+
 **Provenance:** Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts — no human authorship of derivations, proofs, code, or prose; not yet human peer-reviewed)  
-**Zenodo DOI:** Pending publication sign-off  
+**Zenodo Archive:** Concept DOI [`10.5281/zenodo.25071154`](https://doi.org/10.5281/zenodo.25071154) · `v1.0.0` DOI [`10.5281/zenodo.25071155`](https://zenodo.org/records/25071155)
 **Date:** 2026-12-10  
 **License:** Dual `Apache-2.0` (code, verification scripts, Lean 4 proofs) + `CC-BY-4.0` (manuscript & audit prose)
 

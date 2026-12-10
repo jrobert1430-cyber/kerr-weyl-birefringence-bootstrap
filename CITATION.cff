@@ -3,6 +3,7 @@ message: "AI-generated research artifact (heuristic guidance & curation: Josh Ro
 title: "Spinning Kerr Cubic and Quartic Weyl Eikonal Birefringence, All-Spin Reall-Santos Entropy Positivity, and the Species-Scale Bootstrap"
 type: software
 version: "1.0.0"
+doi: 10.5281/zenodo.25071154
 repository-code: "https://github.com/jrobert1430-cyber/kerr-weyl-birefringence-bootstrap"
 date-released: "2026-12-10"
 license: Apache-2.0
